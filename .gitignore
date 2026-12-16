@@ -1,0 +1,6 @@
+*.vcf.gz
+*.bed
+*.bim
+*.fam
+*.tsv
+analise/
