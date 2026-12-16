@@ -14,7 +14,7 @@ WGS=$BASE/ame_psi                 # ame.hg38.1315.filtered.chr*.vcf.gz
 IAGDP=$BASE/IAGDP/nat.163wgs.1000G.sgdp.hgdp.hg38
 LISTA=$BASE/ame_psi/samples_merged.txt
 OUT=$BASE/analise
-CHRS="$(seq 1 22) X"
+CHRS="$(seq 1 22)"
 NPROC=16
 mkdir -p $OUT/{00_wgs,01_iagdp_vcf,02_norm,03_merged,04_filtrado,05_fase,06_plink,meta,log}
 cd $OUT || exit 1
@@ -114,7 +114,7 @@ echo "  prontos: $(ls 00_wgs/psi.chr*.vcf.gz 2>/dev/null | wc -l)/23"
 echo "=== [1/7] IAGDP -> VCF por cromossomo ==="
 for c in $CHRS; do
   ( plink2 --bfile $IAGDP --chr $c --threads 1 --memory 4000 \
-      --output-chr chrM --export vcf bgz --ref-from-fa --fa $FA \
+      --output-chr chrM --export vcf bgz id-paste=iid --ref-from-fa --fa $FA \
       --out 01_iagdp_vcf/raw.chr$c > log/plink.chr$c.log 2>&1
     tabix -f 01_iagdp_vcf/raw.chr$c.vcf.gz 2>/dev/null
     bcftools view -S ^meta/drop_iagdp.txt --force-samples 01_iagdp_vcf/raw.chr$c.vcf.gz \
