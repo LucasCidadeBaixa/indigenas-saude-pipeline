@@ -68,3 +68,17 @@ project. This repository contains code only.
 ## License
 
 MIT
+
+## Phasing (step 6, standalone)
+
+Phasing was run separately after the merge pipeline, using `02_phasing.sh`.
+SHAPEIT5 (phase_common) was applied per chromosome to the quality-filtered
+VCFs, with HapMap-derived GRCh38 genetic maps (Beagle distribution,
+converted to pos/chr/cM format). Default MCMC and HMM parameters were used
+(Ne = 15000), so only common variants (MAC >= 5) are phased. No external
+reference panel was used: phasing relies on the 4214 samples in the merged
+dataset. Phased chromosomes are concatenated into
+`analise/06_plink/all_fase.vcf.gz`.
+
+Note: the genetic maps are derived from reference populations and not from
+Indigenous American populations, which is a known limitation.
